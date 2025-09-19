@@ -12,3 +12,4 @@ D:\code\ClassSystem\ClassSystem\obj\Debug\net8.0\refint\ClassSystem.dll
 D:\code\ClassSystem\ClassSystem\obj\Debug\net8.0\ClassSystem.pdb
 D:\code\ClassSystem\ClassSystem\obj\Debug\net8.0\ClassSystem.genruntimeconfig.cache
 D:\code\ClassSystem\ClassSystem\obj\Debug\net8.0\ref\ClassSystem.dll
+D:\code\ClassSystem\ClassSystem\obj\Debug\net8.0\ClassSystem.sourcelink.json

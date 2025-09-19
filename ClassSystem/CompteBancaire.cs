@@ -1,34 +1,30 @@
-﻿namespace ClassSystem;
+﻿using ClassSystem;
 
-public class CompteBancaire
+abstract class CompteBancaire : IOperation
 {
-    private double solde;
-    // reference de read only => équivalent de get
-    public double Solde => solde;
-
-    public CompteBancaire(double soldeInitial)
+    public string Numero { get; protected set; }
+    public double Solde { get; protected set; }
+    public event Action<string> Notification;
+    
+    public CompteBancaire(string numero, double soldeInitial)
     {
-        solde = soldeInitial;
+        Numero = numero;
+        Solde = soldeInitial;
     }
 
-    public void Depot(double montant)
-    {
-        solde += montant;
-        Console.WriteLine($"+{montant} euros ajouté.");
-        Console.WriteLine($"Nouveau solde : {solde} euros.");
-    }
+    public abstract void Retrait(double montant);
 
-    public void Retrait(double montant)
+    public virtual void Depot(double montant)
     {
-        if (montant <= solde)
-        {
-            solde -= montant;
-            Console.WriteLine($"-{montant} euros retiré.");
-            Console.WriteLine($"Nouveau solde : {solde} euros.");
-        }
-        else
-        {
-            Console.WriteLine("Fonds insuffisants !");
-        }
+        Solde += montant;
+        Console.WriteLine($"+{montant} euros ajouté. Nouveau solde : {Solde} euros");
+        
+        Notification?.Invoke($"Dépôt de {montant} euros effectué. Nouveau solde : {Solde}");
+    }
+    
+    protected void Notifier(string message)
+    {
+        Console.WriteLine(message); // affiche directement
+        Notification?.Invoke(message); // prévient les abonnés
     }
 }
