@@ -1,0 +1,14 @@
+D:\code\ClassSystem\ClassSystem\bin\Debug\net8.0\ClassSystem.exe
+D:\code\ClassSystem\ClassSystem\bin\Debug\net8.0\ClassSystem.deps.json
+D:\code\ClassSystem\ClassSystem\bin\Debug\net8.0\ClassSystem.runtimeconfig.json
+D:\code\ClassSystem\ClassSystem\bin\Debug\net8.0\ClassSystem.dll
+D:\code\ClassSystem\ClassSystem\bin\Debug\net8.0\ClassSystem.pdb
+D:\code\ClassSystem\ClassSystem\obj\Debug\net8.0\ClassSystem.GeneratedMSBuildEditorConfig.editorconfig
+D:\code\ClassSystem\ClassSystem\obj\Debug\net8.0\ClassSystem.AssemblyInfoInputs.cache
+D:\code\ClassSystem\ClassSystem\obj\Debug\net8.0\ClassSystem.AssemblyInfo.cs
+D:\code\ClassSystem\ClassSystem\obj\Debug\net8.0\ClassSystem.csproj.CoreCompileInputs.cache
+D:\code\ClassSystem\ClassSystem\obj\Debug\net8.0\ClassSystem.dll
+D:\code\ClassSystem\ClassSystem\obj\Debug\net8.0\refint\ClassSystem.dll
+D:\code\ClassSystem\ClassSystem\obj\Debug\net8.0\ClassSystem.pdb
+D:\code\ClassSystem\ClassSystem\obj\Debug\net8.0\ClassSystem.genruntimeconfig.cache
+D:\code\ClassSystem\ClassSystem\obj\Debug\net8.0\ref\ClassSystem.dll
