@@ -1,11 +1,15 @@
 # ClassSystem
 
-A simple C# console application demonstrating object-oriented programming concepts with two main classes: a banking account system and a player scoring system.
+A C# console application demonstrating advanced object-oriented programming concepts including interfaces, inheritance, abstract classes, events, and polymorphism through a banking system and player scoring system.
 
 ## Features
 
-- **CompteBancaire (Bank Account)**: Manage bank account operations with deposit and withdrawal functionality
-- **Player**: Track player scores with point gaining and losing capabilities
+- **Banking System**: Complete bank account management with different account types
+  - Abstract base class with common functionality
+  - Interface-based operations
+  - Event notifications for account activities
+  - Polymorphic account handling
+- **Player System**: Simple player scoring with point management
 
 ## Requirements
 
@@ -14,77 +18,69 @@ A simple C# console application demonstrating object-oriented programming concep
 
 ## Getting Started
 
-### Installation
-
 1. Clone the repository:
    ```bash
    git clone <repository-url>
    cd ClassSystem
    ```
 
-2. Build the project:
-   ```bash
-   dotnet build
-   ```
-
-3. Run the application:
+2. Build and run:
    ```bash
    dotnet run --project ClassSystem
    ```
 
-## Usage
+## Architecture
 
-### CompteBancaire (Bank Account)
+### Banking System
+
+The banking system uses a layered architecture with:
+- **IOperation Interface**: Defines common banking operations
+- **CompteBancaire Abstract Class**: Base implementation with events
+- **Concrete Classes**: CompteCourant and CompteEpargne with specific behaviors
+
+### Usage Examples
+
+#### Account Management
 
 ```csharp
-// Create a bank account with initial balance
-CompteBancaire compte = new CompteBancaire(100);
+// Create different account types
+List<IOperation> comptes = new List<IOperation> {
+    new CompteCourant("CC123", 500, 200),  // Current account with overdraft
+    new CompteEpargne("CE456", 1000, 3)    // Savings account with interest
+};
 
-// Make a deposit
-compte.Depot(50);  // Adds 50 euros
+// Subscribe to notifications
+foreach (var compte in comptes) {
+    if (compte is CompteBancaire cb) {
+        cb.Notification += msg => Console.WriteLine($"Notification : {msg}");
+    }
+}
 
-// Make a withdrawal
-compte.Retrait(30);  // Withdraws 30 euros
-
-// Check balance
-Console.WriteLine($"Current balance: {compte.Solde} euros");
+// Perform operations
+compte.Depot(100);   // Deposit
+compte.Retrait(50);  // Withdrawal
 ```
 
-**Features:**
-- Initialize account with starting balance
-- Deposit money with automatic balance update
-- Withdraw money with insufficient funds protection
-- Read-only balance property
-
-### Player
+#### Player System
 
 ```csharp
-// Create a new player
 Player player1 = new Player("John");
-
-// Gain points
-player1.GagnerPoints(10);  // Adds 10 points
-
-// Lose points
-player1.PerdrePoints(3);   // Subtracts 3 points
-
-// Check player info
-Console.WriteLine($"Player: {player1.Nom}, Score: {player1.Score}");
+player1.GagnerPoints(10);
+player1.PerdrePoints(3);
+Console.WriteLine($"Score: {player1.Score}");
 ```
-
-**Features:**
-- Initialize player with name
-- Gain and lose points with automatic score tracking
-- Read-only name and score properties
 
 ## Project Structure
 
 ```
 ClassSystem/
 ├── ClassSystem/
-│   ├── CompteBancaire.cs    # Bank account class
-│   ├── Player.cs            # Player scoring class
-│   ├── Program.cs           # Main application entry point
+│   ├── IOperation.cs        # Banking operations interface
+│   ├── CompteBancaire.cs    # Abstract bank account base class
+│   ├── CompteCourant.cs     # Current account implementation
+│   ├── CompteEpargne.cs     # Savings account implementation
+│   ├── Player.cs            # Player scoring system
+│   ├── Program.cs           # Main application
 │   └── ClassSystem.csproj   # Project configuration
 ├── README.md
 └── LICENSE
@@ -92,29 +88,60 @@ ClassSystem/
 
 ## Classes Overview
 
-### CompteBancaire
-- **Constructor**: `CompteBancaire(double soldeInitial)`
-- **Properties**: `Solde` (read-only)
-- **Methods**: `Depot(double montant)`, `Retrait(double montant)`
+### IOperation Interface
+- `Depot(double montant)`: Deposit money
+- `Retrait(double montant)`: Withdraw money
+- `Solde`: Current balance (read-only)
+- `Numero`: Account number (read-only)
+
+### CompteBancaire (Abstract)
+- **Constructor**: `CompteBancaire(string numero, double soldeInitial)`
+- **Event**: `Notification` for account activities
+- **Abstract Method**: `Retrait()` - implemented by derived classes
+- **Virtual Method**: `Depot()` - can be overridden
+
+### CompteCourant (Current Account)
+- **Inherits**: CompteBancaire
+- **Feature**: Overdraft protection with `DecouvertAutorise`
+- **Behavior**: Allows negative balance up to overdraft limit
+
+### CompteEpargne (Savings Account)
+- **Inherits**: CompteBancaire
+- **Feature**: Interest rate with `TauxInteret`
+- **Method**: `AjouterInterets()` - adds interest to balance
+- **Behavior**: No overdraft allowed
 
 ### Player
 - **Constructor**: `Player(string nom)`
-- **Properties**: `Nom` (read-only), `Score` (read-only)
-- **Methods**: `GagnerPoints(int points)`, `PerdrePoints(int points)`
+- **Properties**: `Nom`, `Score` (both read-only)
+- **Methods**: `GagnerPoints(int)`, `PerdrePoints(int)`
+
+## Key OOP Concepts Demonstrated
+
+- **Interfaces**: IOperation defines contracts
+- **Abstract Classes**: CompteBancaire provides base implementation
+- **Inheritance**: CompteCourant and CompteEpargne extend CompteBancaire
+- **Polymorphism**: Different account types handled uniformly
+- **Events**: Notification system for account activities
+- **Exception Handling**: Proper error management for invalid operations
+- **Encapsulation**: Protected and private access modifiers
 
 ## Example Output
 
 ```
-+50 euros ajouté.
-Nouveau solde : 150 euros.
--30 euros retiré.
-Nouveau solde : 120 euros.
-Fonds insuffisants !
-Solde final = 120 euros
-
 John a gagné 10 points. Score actuel : 10
 John a perdu 3 points. Score actuel : 7
 Score final de John : 7
+
+Solde avant opérations (CC123) : 500 euros
++100 euros ajouté. Nouveau solde : 600 euros
+Notification : Dépôt de 100 euros effectué. Nouveau solde : 600
+Retrait de 50 effectué. Nouveau solde : 550
+Notification : Retrait de 50 effectué. Nouveau solde : 550
+Solde après opérations (CC123) : 550 euros
+
+Recherche d'un compte par numéro : CC123
+Compte trouvé : CC123, Solde actuel : 550 euros
 ```
 
 ## License
